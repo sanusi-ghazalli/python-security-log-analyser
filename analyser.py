@@ -1,19 +1,31 @@
 
-failed_attempts = {}
+# PROJECT 001: PYTHON SECURITY LOG ANALYSER
 
-# Open the sample log file
-with open("logs/sample_logs.txt", "r") as file:
+# Detection setting
+threshold = 4
+
+# Store login statistics
+failed_attempts = {}
+total_logins = 0
+successful_logins = 0
+failed_logins = 0
+
+# Read the sample log file
+with open("/content/sample_logs.txt", "r") as file:
     for line in file:
 
-        # Separate the log information
         parts = line.strip().split(",")
 
-        # Extract IP address and login status
         ip_address = parts[1]
         status = parts[2]
 
-        # Count failed login attempts
-        if status == "FAILED":
+        total_logins += 1
+
+        if status == "SUCCESS":
+            successful_logins += 1
+
+        elif status == "FAILED":
+            failed_logins += 1
 
             if ip_address not in failed_attempts:
                 failed_attempts[ip_address] = 0
@@ -21,17 +33,47 @@ with open("logs/sample_logs.txt", "r") as file:
             failed_attempts[ip_address] += 1
 
 
-# Display suspicious activity
-print("SECURITY ANALYSIS REPORT")
-print("------------------------")
+# Prepare the security report
+report = []
+
+report.append("SECURITY ANALYSIS REPORT")
+report.append("========================")
+report.append(f"Detection threshold: {threshold}")
+report.append("")
+report.append(f"Total login attempts: {total_logins}")
+report.append(f"Successful logins: {successful_logins}")
+report.append(f"Failed logins: {failed_logins}")
+report.append("")
+report.append("SUSPICIOUS IP ADDRESSES")
+report.append("-----------------------")
+
+suspicious_count = 0
 
 for ip_address in failed_attempts:
+    count = failed_attempts[ip_address]
 
-    if failed_attempts[ip_address] >= 3:
-        print(
-            ip_address,
-            "-",
-            failed_attempts[ip_address],
-            "failed attempts"
+    if count >= threshold:
+        suspicious_count += 1
+        report.append(
+            f"{ip_address} - {count} failed attempts"
         )
+
+if suspicious_count == 0:
+    report.append("No suspicious activity detected.")
+
+report.append("")
+report.append(
+    f"Total suspicious IP addresses: {suspicious_count}"
+)
+
+# Display the report
+for line in report:
+    print(line)
+
+# Save the report
+with open("/content/report.txt", "w") as file:
+    for line in report:
+        file.write(line + "\n")
+
+print("\nReport saved successfully!")
 
