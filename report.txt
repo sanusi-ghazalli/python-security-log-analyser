@@ -1,0 +1,13 @@
+SECURITY ANALYSIS REPORT
+========================
+Detection threshold: 4
+
+Total login attempts: 5
+Successful logins: 2
+Failed logins: 3
+
+SUSPICIOUS IP ADDRESSES
+-----------------------
+No suspicious activity detected.
+
+Total suspicious IP addresses: 0
