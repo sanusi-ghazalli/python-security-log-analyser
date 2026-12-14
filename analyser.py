@@ -12,20 +12,15 @@ failed_logins = 0
 valid_logs = 0
 invalid_logs = 0
 
-# Store validation statistics
-valid_logs = 0
-invalid_logs = 0
-
 # Read the sample log file
-print("Starting invalid_logs:", invalid_logs)
-
 with open("/content/test_logs.txt", "r") as file:
-     for line in file:
+    for line in file:
 
-    if not line.strip():
-        continue
+        # Skip empty lines
+        if not line.strip():
+            continue
 
-    parts = line.strip().split(",")
+        parts = line.strip().split(",")
 
         # Validate log entry
         if len(parts) != 3:
@@ -59,8 +54,6 @@ with open("/content/test_logs.txt", "r") as file:
                 failed_attempts[ip_address] = 0
 
             failed_attempts[ip_address] += 1
-
-print("Ending invalid_logs:", invalid_logs)
 
 # Prepare the security report
 report = []
