@@ -1,6 +1,8 @@
 SECURITY ANALYSIS REPORT
 ========================
 Detection threshold: 4
+Valid log entries: 5
+Invalid log entries: 0
 
 Total login attempts: 5
 Successful logins: 2
