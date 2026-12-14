@@ -17,25 +17,41 @@ invalid_logs = 0
 # Read the sample log file
 with open("/content/sample_logs.txt", "r") as file:
     for line in file:
+    parts = line.strip().split(",")
 
-        parts = line.strip().split(",")
+# Validate log format
+    if len(parts) != 3:
+        invalid_logs += 1
+        continue
 
-        ip_address = parts[1]
-        status = parts[2]
+    ip_address = parts[1].strip()
+    status = parts[2].strip()
 
-        total_logins += 1
+# Validate IP address
+    if not ip_address:
+        invalid_logs += 1
+        continue
 
-        if status == "SUCCESS":
-            successful_logins += 1
+# Validate login status
+    if status not in ["SUCCESS", "FAILED"]:
+        invalid_logs += 1
+        continue
 
-        elif status == "FAILED":
-            failed_logins += 1
+# Count valid log entries
+    valid_logs += 1
 
-            if ip_address not in failed_attempts:
-                failed_attempts[ip_address] = 0
+  total_logins += 1
 
-            failed_attempts[ip_address] += 1
+if status == "SUCCESS":
+  successful_logins += 1
 
+elif status == "FAILED":
+      failed_logins += 1
+    
+   if ip_address not in failed_attempts:
+       failed_attempts[ip_address] = 0
+
+   failed_attempts[ip_address] += 1
 
 # Prepare the security report
 report = []
@@ -43,6 +59,8 @@ report = []
 report.append("SECURITY ANALYSIS REPORT")
 report.append("========================")
 report.append(f"Detection threshold: {threshold}")
+report.append(f"Valid log entries: {valid_logs}")
+report.append(f"Invalid log entries: {invalid_logs}")
 report.append("")
 report.append(f"Total login attempts: {total_logins}")
 report.append(f"Successful logins: {successful_logins}")
