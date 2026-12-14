@@ -22,12 +22,12 @@ login activity.
 
 ## Project Structure
 python-security-log-analyser/
-- ├── README.md
-- ├── analyser.py
-- ├── report.txt
-- ├── security_analysis_report_01.ipynb
-- └── logs/
--    └── sample_logs.txt
+ ├── README.md
+ ├── analyser.py
+ ├── report.txt
+ ├── security_analysis_report_01.ipynb
+ └── logs/
+    └── sample_logs.txt
 
 ## How It Works
 The programme reads login records, analyses
