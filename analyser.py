@@ -4,11 +4,13 @@
 # Detection setting
 threshold = 4
 
-# Store login statistics
+# Reset analysis statistics
 failed_attempts = {}
 total_logins = 0
 successful_logins = 0
 failed_logins = 0
+valid_logs = 0
+invalid_logs = 0
 
 # Store validation statistics
 valid_logs = 0
@@ -23,11 +25,13 @@ valid_logs = 0
 invalid_logs = 0
 
 # Read the sample log file
-with open("/content/sample_logs.txt", "r") as file:
+print("Starting invalid_logs:", invalid_logs)
+
+with open("/content/test_logs.txt", "r") as file:
     for line in file:
         parts = line.strip().split(",")
 
-        # Validate log format
+        # Validate log entry
         if len(parts) != 3:
             invalid_logs += 1
             continue
@@ -35,18 +39,18 @@ with open("/content/sample_logs.txt", "r") as file:
         ip_address = parts[1].strip()
         status = parts[2].strip()
 
-        # Validate IP address
         if not ip_address:
             invalid_logs += 1
             continue
 
-        # Validate login status
-        if status not in ["SUCCESS", "FAILED"]:
+        elif status not in ["SUCCESS", "FAILED"]:
             invalid_logs += 1
             continue
 
-        # Count valid log entries
-        valid_logs += 1
+        else:
+            valid_logs += 1
+
+        # Count valid login attempts
         total_logins += 1
 
         if status == "SUCCESS":
@@ -59,6 +63,8 @@ with open("/content/sample_logs.txt", "r") as file:
                 failed_attempts[ip_address] = 0
 
             failed_attempts[ip_address] += 1
+
+print("Ending invalid_logs:", invalid_logs)
 
 # Prepare the security report
 report = []
