@@ -20,8 +20,12 @@ invalid_logs = 0
 print("Starting invalid_logs:", invalid_logs)
 
 with open("/content/test_logs.txt", "r") as file:
-    for line in file:
-        parts = line.strip().split(",")
+     for line in file:
+
+    if not line.strip():
+        continue
+
+    parts = line.strip().split(",")
 
         # Validate log entry
         if len(parts) != 3:
