@@ -13,7 +13,7 @@ valid_logs = 0
 invalid_logs = 0
 
 # Read the sample log file
-with open("/content/test_logs.txt", "r") as file:
+with open("/content/sample_logs.txt", "r") as file:
     for line in file:
 
         # Skip empty lines
@@ -95,7 +95,7 @@ for line in report:
     print(line)
 
 # Save the report
-with open("/content/report.txt", "w") as file:
+with open("/report.txt", "w") as file:
     for line in report:
         file.write(line + "\n")
 
