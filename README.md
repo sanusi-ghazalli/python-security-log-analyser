@@ -21,6 +21,7 @@ login activity.
 - GitHub
 
 ## Project Structure
+```text
 python-security-log-analyser/
  ├── README.md
  ├── analyser.py
@@ -28,7 +29,7 @@ python-security-log-analyser/
  ├── security_analysis_report_01.ipynb
  └── logs/
     └── sample_logs.txt
-
+```
 ## How It Works
 The programme reads login records, analyses
 login activity and identifies IP addresses
