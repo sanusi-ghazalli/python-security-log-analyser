@@ -38,9 +38,8 @@ with open("/content/sample_logs.txt", "r") as file:
         continue
 
 # Count valid log entries
-    valid_logs += 1
-
-  total_logins += 1
+  valid_logs += 1
+   total_logins += 1
 
 if status == "SUCCESS":
   successful_logins += 1
