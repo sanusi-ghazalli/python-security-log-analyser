@@ -7,12 +7,13 @@ that analyses login logs and identifies suspicious
 login activity.
 
 ## Features
-- Reads login records from a text file
-- Counts successful login attempts
-- Counts failed login attempts
-- Identifies suspicious IP addresses
-- Uses a configurable detection threshold
-- Generates an automated security report
+- Reads login records from a sample security log file.
+- Validates log entries and identifies malformed records.
+- Skips empty lines during log processing.
+- Tracks successful and failed login attempts.
+- Counts failed login attempts by IP address.
+- Identifies suspicious IP addresses based on a configurable detection threshold.
+- Generates and saves a security analysis report.
 
 ## Technologies
 - Python
