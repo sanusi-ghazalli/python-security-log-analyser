@@ -14,6 +14,14 @@ failed_logins = 0
 valid_logs = 0
 invalid_logs = 0
 
+# Reset analysis statistics
+failed_attempts = {}
+total_logins = 0
+successful_logins = 0
+failed_logins = 0
+valid_logs = 0
+invalid_logs = 0
+
 # Read the sample log file
 with open("/content/sample_logs.txt", "r") as file:
     for line in file:
